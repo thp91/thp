@@ -17,8 +17,25 @@
   font-size: var(--font-size-small);
 }
 
+.footer__location {
+  font-size: var(--font-size-small);
+  color: var(--color-muted-dark);
+}
+
 .footer__copyright {
   color: var(--color-muted-dark);
+}
+
+.footer__legal {
+  display: inline-block;
+  padding-block: 0.875rem; /* zone tactile de 44px */
+  margin-block: -0.875rem;
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+.footer__legal:hover {
+  color: var(--color-white);
 }
 
 @media (min-width: 768px) {

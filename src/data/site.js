@@ -6,6 +6,7 @@ export const CONTACT = {
   email: 'thp.development.pro@gmail.com',
   name: 'Théophile Mazaud',
   role: 'Développeur web freelance',
+  location: 'Essonne (91), région parisienne — partout en France',
 };
 
 export const NAV_LINKS = [

@@ -51,6 +51,9 @@ export default function About() {
             je vous accompagne directement, de la première idée jusqu’à la mise en ligne.
           </p>
           <p>
+            Je suis basé dans l’Essonne (91), en région parisienne, et je travaille avec des clients partout en France.
+          </p>
+          <p>
             Je développe aussi des interfaces d’administration sur mesure : un espace simple, pensé pour vous,
             pour modifier vos textes, vos photos, vos produits ou vos réalisations sans dépendre de personne.
           </p>
