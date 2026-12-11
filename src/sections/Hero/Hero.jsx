@@ -31,21 +31,21 @@ export default function Hero({ variant = 'flow' }) {
         <h1 className="hero__title" id="hero-title">
           <span className="line-mask">
             <span className="line-mask__inner" data-intro="line">
-              Je crée
+              Votre site.
             </span>
           </span>
           <span className="line-mask">
             <span className="line-mask__inner hero__title-accent" data-intro="line">
-              votre site web.
+              Votre signature.
             </span>
           </span>
         </h1>
         <p className="hero__lead" data-intro="fade">
-          Sites vitrines, évolutifs et e-commerce, simples à gérer.
+          Des sites internet qui reflètent votre activité, attirent les bons clients et restent simples à gérer.
         </p>
         <div className="hero__actions" data-intro="fade">
           <MagneticButton href="#contact" onClick={handleContact}>
-            Me contacter
+            Parlons de votre site
           </MagneticButton>
         </div>
       </div>
@@ -68,7 +68,7 @@ export default function Hero({ variant = 'flow' }) {
 
       <p className="hero__hint label" aria-hidden="true">
         <span className="hero__hint-text" data-intro="fade">
-          Défiler ↓
+          Défilez pour découvrir ↓
         </span>
       </p>
     </section>

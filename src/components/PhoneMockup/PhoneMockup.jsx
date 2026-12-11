@@ -17,7 +17,7 @@ export default function PhoneMockup({ className = '' }) {
           </div>
           <div className="phone-mockup__hero" data-phone="hero">
             <span className="phone-mockup__title" data-phone-text>
-              Bienvenue sur votre site internet.
+              Votre activité mérite d’être remarquée.
             </span>
             <span className="phone-mockup__cta" data-phone="cta">
               <span data-phone-text>Prendre contact ↗</span>

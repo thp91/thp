@@ -22,7 +22,7 @@ export const EXPERIENCES = [
     id: 'axome',
     number: '03',
     name: 'Axome',
-    role: 'Développement de thèmes Shopify sur mesure.',
+    role: 'Thèmes Shopify sur mesure : des interfaces performantes, fidèles aux exigences de chaque marque.',
     url: null,
   },
   {

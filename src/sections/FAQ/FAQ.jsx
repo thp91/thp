@@ -11,7 +11,7 @@ export default function FAQ() {
     <div className="faq">
       <div className="faq__intro">
         <p className="faq__label label">Questions fréquentes</p>
-        <h3 className="faq__title">Vos questions.</h3>
+        <h3 className="faq__title">Les questions que vous vous posez.</h3>
         <p className="faq__more">
           Une autre question ?{' '}
           <a className="faq__more-link" href="#contact" data-cursor="link">

@@ -32,7 +32,7 @@ export default function WebsiteBuilder({ variant = 'flow' }) {
 
       <div className="builder__actions">
         <MagneticButton href="#services" size="large" onClick={handleClick}>
-          Voir les prestations
+          Un site professionnel à votre image
         </MagneticButton>
       </div>
     </section>

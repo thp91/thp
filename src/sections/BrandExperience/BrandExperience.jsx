@@ -11,7 +11,7 @@ export default function BrandExperience({ variant = 'flow' }) {
       data-scene={isFlow ? 2 : undefined}
       aria-labelledby="brand-title"
     >
-      <p className="brand__label label">Ce que je fais</p>
+      <p className="brand__label label">La forme devient interface</p>
 
       {isFlow && (
         <div className="brand__visual">
@@ -23,7 +23,7 @@ export default function BrandExperience({ variant = 'flow' }) {
         <span className="brand__word brand__word--design">Design</span>{' '}
         <span className="brand__word brand__word--code">× Code</span>
       </h2>
-      <p className="brand__text">Je m’occupe des deux.</p>
+      <p className="brand__text">Deux disciplines, un seul regard.</p>
       <p className="brand__hint" aria-hidden="true">
         ↓ Continuer
       </p>

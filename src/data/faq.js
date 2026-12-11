@@ -19,7 +19,7 @@ export const FAQ_ITEMS = [
     id: 'modifier',
     question: 'Pourrai-je modifier mon site moi-même ?',
     answer:
-      'Oui. Je peux développer une interface d’administration pour modifier vos textes et vos photos, sans écrire de code.',
+      'Oui. Je développe des interfaces d’administration sur mesure, pensées pour vous : vous modifiez vos textes, vos photos et vos contenus en toute autonomie, sans écrire une ligne de code.',
   },
   {
     id: 'mobile',
@@ -31,7 +31,7 @@ export const FAQ_ITEMS = [
     id: 'hebergement',
     question: 'Qui s’occupe de l’hébergement et du nom de domaine ?',
     answer:
-      'Nous en parlons dès le départ et je vous aide à choisir la solution la plus simple. Dans tous les cas, je vous remets l’ensemble des accès (site, administration, nom de domaine, hébergement).',
+      'Nous en parlons dès le départ et je vous aide à choisir la solution la plus simple. Dans tous les cas, je vous remets l’ensemble des accès (site, administration, nom de domaine, hébergement) : vous restez maître de votre site.',
   },
   {
     id: 'apres',

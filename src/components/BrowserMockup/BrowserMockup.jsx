@@ -31,7 +31,7 @@ export default function BrowserMockup({ className = '' }) {
           </span>
         </div>
         <span className="browser-mockup__title browser-mockup__content">
-          Bienvenue sur votre site internet.
+          Votre activité mérite d’être remarquée.
         </span>
 
         <div className="browser-mockup__cta browser-mockup__block" data-piece="p">

@@ -169,7 +169,7 @@ export function addResponsiveScene(tl, { q, root, layout, pieces, cardPiece, mea
     );
   });
 
-  // Pendant la recomposition, le titre se réécrit : « Sur ordinateur. » → « Sur mobile. »
+  // Pendant la recomposition, le titre se réécrit : « Visible. Mémorable. » → « Adapté. Partout. »
   q('.preview__line').forEach((line, index) => {
     const at = moveAt + 0.15 + index * 0.12;
     snap(tl, line.querySelector('.preview__word--to'), { autoAlpha: 1 }, at);

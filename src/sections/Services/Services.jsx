@@ -26,12 +26,13 @@ export default function Services() {
       <div className="services__intro container">
         <SectionHeading
           id="services-title"
-          label="03 / Prestations"
-          lines={['Trois types', 'de sites.']}
+          label="03 / Ce que je peux créer pour vous"
+          lines={['Le bon site.', 'Pour le bon besoin.']}
         />
         <p className="services__note">
-          Un site pour présenter votre activité, pour publier régulièrement ou pour vendre en ligne. Je peux aussi
-          développer l’interface d’administration pour le modifier vous-même.
+          Trois formules selon ce que votre site doit faire : présenter votre activité, s’enrichir avec le temps
+          ou vendre en ligne. Quand vous en avez besoin, je développe aussi l’interface d’administration qui va
+          avec, pour que vous puissiez tout modifier vous-même.
         </p>
       </div>
 
