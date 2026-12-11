@@ -1,5 +1,6 @@
 import { gsap } from '../lib/gsap';
 import { createSurfaceTrack } from '../lib/surfaceTrack';
+import { revealSentences } from './revealSentences';
 import { createEducationAnimations } from './educationAnimations';
 
 /**
@@ -16,13 +17,7 @@ export function createAboutTimeline(root, { wide = false } = {}) {
     scrollTrigger: { trigger: root, start: 'top 75%', end: 'top 20%', scrub: 0.6 },
   });
 
-  gsap.from(q('.about__intro p'), {
-    y: 40,
-    autoAlpha: 0,
-    stagger: 0.2,
-    ease: 'none',
-    scrollTrigger: { trigger: q('.about__intro')[0], start: 'top 85%', end: 'top 55%', scrub: 0.6 },
-  });
+  revealSentences(q('.about__intro')[0]);
 
   const timeline = q('.about__timeline')[0];
   const tl = gsap.timeline({

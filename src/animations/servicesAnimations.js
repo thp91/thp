@@ -1,4 +1,5 @@
 import { gsap } from '../lib/gsap';
+import { revealSentences } from './revealSentences';
 import { createHorizontalGallery } from './horizontalGallery';
 
 /**
@@ -9,6 +10,8 @@ import { createHorizontalGallery } from './horizontalGallery';
  * - e-commerce : un produit part dans le panier, le compteur passe à 1.
  */
 export function createServicesGallery(root) {
+  revealSentences(root.querySelector('.services__note'));
+
   const { horizontal, cleanup } = createHorizontalGallery(root, {
     block: 'services',
     media: '.service-card__media',

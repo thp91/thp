@@ -2,10 +2,27 @@ import { useRef } from 'react';
 import { addLayoutAnimation, gsap, useGSAP } from '../../lib/gsap';
 import { EXPERIENCES } from '../../data/experience';
 import Education from './Education';
+import SentenceText from '../../components/SentenceText/SentenceText';
 import SectionHeading from '../../components/SectionHeading/SectionHeading';
 import SceneTransition from '../../components/SceneTransition/SceneTransition';
 import { createAboutTimeline } from '../../animations/aboutAnimations';
 import './About.css';
+
+/** Présentation, phrase par phrase. */
+const INTRO = [
+  [
+    'Je suis Théophile Mazaud, développeur web indépendant, avec une sensibilité forte pour le design.',
+    'J’aime autant soigner l’apparence d’un site que la façon dont il fonctionne.',
+  ],
+  [
+    'J’ai travaillé aux côtés d’équipes spécialisées dans la création de sites et le digital.',
+    'Aujourd’hui, je vous accompagne directement, de la première idée jusqu’à la mise en ligne.',
+  ],
+  [
+    'Je développe aussi des interfaces d’administration sur mesure : un espace simple, pensé pour vous, pour modifier vos textes, vos photos, vos produits ou vos réalisations sans dépendre de personne.',
+  ],
+  ['Basé dans l’Essonne (91), en région parisienne, je travaille avec des clients partout en France.'],
+];
 
 /** Scène 06 — Qui va créer mon site ? */
 export default function About() {
@@ -41,23 +58,7 @@ export default function About() {
           accentIndex={0}
         />
 
-        <div className="about__intro">
-          <p>
-            Je suis Théophile Mazaud, développeur web indépendant, avec une sensibilité forte pour le design.
-            J’aime autant soigner l’apparence d’un site que la façon dont il fonctionne.
-          </p>
-          <p>
-            J’ai travaillé aux côtés d’équipes spécialisées dans la création de sites et le digital. Aujourd’hui,
-            je vous accompagne directement, de la première idée jusqu’à la mise en ligne.
-          </p>
-          <p>
-            Je suis basé dans l’Essonne (91), en région parisienne, et je travaille avec des clients partout en France.
-          </p>
-          <p>
-            Je développe aussi des interfaces d’administration sur mesure : un espace simple, pensé pour vous,
-            pour modifier vos textes, vos photos, vos produits ou vos réalisations sans dépendre de personne.
-          </p>
-        </div>
+        <SentenceText className="about__intro" paragraphs={INTRO} />
 
         <div className="about__timeline">
           <p className="about__timeline-label label">Parcours professionnel</p>

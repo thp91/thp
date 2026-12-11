@@ -3,9 +3,17 @@ import { addLayoutAnimation, gsap, useGSAP } from '../../lib/gsap';
 import { SERVICES } from '../../data/services';
 import SectionHeading from '../../components/SectionHeading/SectionHeading';
 import SceneTransition from '../../components/SceneTransition/SceneTransition';
+import SentenceText from '../../components/SentenceText/SentenceText';
 import ServiceCard from '../../components/ServiceCard/ServiceCard';
 import { createServicesGallery } from '../../animations/servicesAnimations';
 import './Services.css';
+
+const NOTE = [
+  [
+    'Trois formules selon ce que votre site doit faire : présenter votre activité, s’enrichir avec le temps ou vendre en ligne.',
+    'Quand vous en avez besoin, je développe aussi l’interface d’administration qui va avec, pour que vous puissiez tout modifier vous-même.',
+  ],
+];
 
 /** Scène 05 — Les prestations, en galerie horizontale. */
 export default function Services() {
@@ -29,11 +37,7 @@ export default function Services() {
           label="04 / Ce que je peux créer pour vous"
           lines={['Le bon site.', 'Pour le bon besoin.']}
         />
-        <p className="services__note">
-          Trois formules selon ce que votre site doit faire : présenter votre activité, s’enrichir avec le temps
-          ou vendre en ligne. Quand vous en avez besoin, je développe aussi l’interface d’administration qui va
-          avec, pour que vous puissiez tout modifier vous-même.
-        </p>
+        <SentenceText className="services__note" paragraphs={NOTE} />
       </div>
 
       <div className="services__stage">
