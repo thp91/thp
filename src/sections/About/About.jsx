@@ -29,14 +29,14 @@ export default function About() {
       ref={rootRef}
       className="about"
       id="a-propos"
-      data-scene="6"
+      data-scene="3"
       aria-labelledby="about-title"
     >
       <div className="about__inner container">
         <SectionHeading
           id="about-title"
           theme="dark"
-          label="04 / Derrière THP, il y a un parcours"
+          label="01 / Derrière THP, il y a un parcours"
           lines={['+7 années', 'à créer pour le web.']}
           accentIndex={0}
         />
@@ -93,7 +93,7 @@ export default function About() {
 
         <Education />
       </div>
-      <SceneTransition variant="tiles" colors={['#b59bfa', '#faf8f3', '#ff6c5c', '#faf8f3']} />
+      <SceneTransition variant="tiles" colors={['#b59bfa', '#faf8f3', '#ff6c5c', '#e6dcff']} />
     </section>
   );
 }

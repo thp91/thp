@@ -29,9 +29,10 @@ export default function App() {
       </a>
       <Header />
       <main id="main">
-        <Story />
-        <Services />
+        <Story part="intro" />
         <About />
+        <Story part="build" />
+        <Services />
         <Projects />
         <Process />
         <Contact />

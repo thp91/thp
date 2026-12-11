@@ -9,8 +9,8 @@ export const CONTACT = {
 };
 
 export const NAV_LINKS = [
-  { label: 'Projets', href: '#projets' },
   { label: 'À propos', href: '#a-propos' },
+  { label: 'Projets', href: '#projets' },
   { label: 'Contact', href: '#contact', external: true },
 ];
 

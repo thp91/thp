@@ -3,6 +3,12 @@
   background-color: var(--color-cream);
 }
 
+/* Suit « À propos », dont les tuiles se terminent en lavande */
+.story--build {
+  margin-top: -2px; /* pas de liseré sous les tuiles */
+  background-color: #e6dcff;
+}
+
 .story__probe {
   position: absolute;
   top: 0;

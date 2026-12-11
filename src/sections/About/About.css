@@ -1,5 +1,6 @@
 .about {
   position: relative;
+  margin-top: -2px; /* pas de liseré sous la scène d'accueil */
   overflow-x: clip; /* les noms arrivent depuis la droite : pas de défilement horizontal */
   padding-top: var(--section-space);
   --color-line-dark: rgba(250, 248, 243, 0.14); /* visible sur les nuits teintées */

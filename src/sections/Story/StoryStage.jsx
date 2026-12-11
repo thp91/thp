@@ -19,20 +19,28 @@ import './Story.css';
 const PARALLAX_DEPTH = { 't-bar': 14, 't-stem': 10, 'h-left': -12, 'h-right': -16, p: 22 };
 
 /** Seuils (en temps de timeline) des scènes, pour l'indicateur de progression. */
-const SCENE_MARKERS = [
-  { at: 0, scene: 1 },
-  { at: 0.35, scene: 2 },
-  { at: 1.65, scene: 3 },
-  { at: 3.3, scene: 4 },
-];
+const SCENE_MARKERS = {
+  intro: [
+    { at: 0, scene: 1 },
+    { at: 0.35, scene: 2 },
+  ],
+  build: [
+    { at: 0, scene: 4 },
+    { at: 1.75, scene: 5 },
+  ],
+};
+
+/** Durée de défilement de chaque partie. */
+const SCROLL_LENGTH = { intro: '+=130%', build: '+=340%' };
 
 /**
- * Scène épinglée des scènes 01 à 04.
+ * Scène épinglée d'une partie de l'histoire (`part` : 'intro' ou 'build').
  * `layout` : 'landscape' (repère Figma 1440 × 900) ou 'portrait' (repère mobile 390 × 700).
  */
-export default function StoryStage({ layout: layoutName }) {
+export default function StoryStage({ layout: layoutName, part }) {
   const rootRef = useRef(null);
   const layout = STORY_LAYOUTS[layoutName];
+  const isIntro = part === 'intro';
 
   // Mise à l'échelle du repère pour tenir dans la fenêtre.
   // La hauteur de référence est 100svh (stable quand la barre d'adresse mobile se replie).
@@ -57,30 +65,37 @@ export default function StoryStage({ layout: layoutName }) {
       const cardPiece = root.querySelector('[data-piece-id="card"]');
 
       // États initiaux
-      pieces.forEach(({ id, element }) => gsap.set(element, states[id].hero));
-      const { borderRadius: cardRadius, ...cardRect } = states.card.tile;
-      gsap.set(cardPiece, { ...cardRect, autoAlpha: 0 });
-      gsap.set(cardPiece.querySelector('.story-piece__block'), { borderRadius: cardRadius });
-      gsap.set(q('.brand, .builder, .preview'), { autoAlpha: 1 });
-      gsap.set(q('.story__browser .browser-mockup__block, .story__browser .browser-mockup__content'), { autoAlpha: 0 });
-      gsap.set(q('.story__phone, .story__morph'), { autoAlpha: 0 });
-      gsap.set(q('.brand__label, .brand__title > *, .brand__text, .brand__hint, .builder__label, .builder__text, .builder__actions, .preview__label, .preview__text, .preview__caption'), { autoAlpha: 0 });
+      pieces.forEach(({ id, element }) => gsap.set(element, isIntro ? states[id].hero : states[id].brand));
+      if (!isIntro) {
+        const { borderRadius: cardRadius, ...cardRect } = states.card.tile;
+        gsap.set(cardPiece, { ...cardRect, autoAlpha: 0 });
+        gsap.set(cardPiece.querySelector('.story-piece__block'), { borderRadius: cardRadius });
+        gsap.set(q('.builder, .preview'), { autoAlpha: 1 });
+        gsap.set(q('.story__browser .browser-mockup__block, .story__browser .browser-mockup__content'), { autoAlpha: 0 });
+        gsap.set(q('.story__phone, .story__morph'), { autoAlpha: 0 });
+        gsap.set(q('.builder__label, .builder__text, .builder__actions, .preview__label, .preview__text, .preview__caption'), { autoAlpha: 0 });
+      } else {
+        gsap.set(q('.brand'), { autoAlpha: 1 });
+        gsap.set(q('.brand__label, .brand__title > *, .brand__text, .brand__hint'), { autoAlpha: 0 });
+      }
 
-      const intro = createHeroIntro(root);
+      const intro = isIntro ? createHeroIntro(root) : null;
 
-      let currentScene = 1;
+      let currentScene = SCENE_MARKERS[part][0].scene;
       const tl = gsap.timeline({
         defaults: { ease: 'power2.out' },
         scrollTrigger: {
           trigger: root,
           start: 'top top',
-          end: '+=430%',
+          end: SCROLL_LENGTH[part],
           pin: root.querySelector('.story__viewport'),
           scrub: 0.8,
           anticipatePin: 1,
+          // Retour dans la scène depuis la section voisine
+          onToggle: (self) => self.isActive && emitScene(currentScene),
           onUpdate: () => {
             const time = tl.time();
-            const marker = SCENE_MARKERS.filter((item) => time >= item.at).pop();
+            const marker = SCENE_MARKERS[part].filter((item) => time >= item.at).pop();
             if (marker.scene !== currentScene) {
               currentScene = marker.scene;
               emitScene(marker.scene);
@@ -91,7 +106,7 @@ export default function StoryStage({ layout: layoutName }) {
 
       // Si l'utilisateur fait défiler avant la fin de l'intro, on la termine aussitôt
       tl.eventCallback('onUpdate', () => {
-        if (intro.isActive() && tl.progress() > 0.01) intro.progress(1);
+        if (intro?.isActive() && tl.progress() > 0.01) intro.progress(1);
       });
 
       // Rectangle d'un élément dans le repère de la scène (indépendant de la mise à l'échelle)
@@ -114,29 +129,37 @@ export default function StoryStage({ layout: layoutName }) {
       };
 
       const ctx = { q, root, pieces, cardPiece, states, layout, measure };
-      let time = addBrandScene(tl, ctx);
-      time = addBuildScene(tl, ctx, time);
-      time = addRevealScene(tl, ctx, time);
-      time = addResponsiveScene(tl, ctx, time);
-      tl.to({}, { duration: 0.3 }, time); // court temps de lecture avant de libérer la scène
+      let time;
+      if (isIntro) {
+        time = addBrandScene(tl, ctx);
+      } else {
+        time = addBuildScene(tl, ctx, 0);
+        time = addRevealScene(tl, ctx, time);
+        time = addResponsiveScene(tl, ctx, time);
+      }
+      tl.to({}, { duration: 0.5 }, time); // court temps de lecture avant de libérer la scène
 
-      const unbindPointer = window.matchMedia('(pointer: fine)').matches ? bindLogoPointer(root) : null;
+      const unbindPointer = isIntro && window.matchMedia('(pointer: fine)').matches ? bindLogoPointer(root) : null;
       return () => unbindPointer?.();
     },
-    { scope: rootRef, dependencies: [layout] },
+    { scope: rootRef, dependencies: [layout, part] },
   );
 
   return (
-    <section ref={rootRef} className={`story story--${layoutName}`} id="top" aria-label="Présentation">
+    <section ref={rootRef} className={`story story--${layoutName} story--${part}`} id={isIntro ? 'top' : undefined} aria-label={isIntro ? 'Présentation' : 'De l’idée au site'}>
       <span className="story__probe" aria-hidden="true" />
       <div className="story__viewport">
-        <div className="story__night" data-surface aria-hidden="true" />
+        {isIntro && <div className="story__night" data-surface aria-hidden="true" />}
         <div className="story__canvas">
           <div className="story__visuals" aria-hidden="true">
-            <TileGrid className="story__grid" hidePieces />
-            <div className="story__morph" />
-            <BrowserMockup className="story__browser" />
-            <PhoneMockup className="story__phone" />
+            {!isIntro && (
+              <>
+                <TileGrid className="story__grid" hidePieces />
+                <div className="story__morph" />
+                <BrowserMockup className="story__browser" />
+                <PhoneMockup className="story__phone" />
+              </>
+            )}
 
             {LOGO_PIECES.map((piece) => (
               <div key={piece.id} className="story-piece" data-piece-id={piece.id}>
@@ -153,10 +176,17 @@ export default function StoryStage({ layout: layoutName }) {
             </div>
           </div>
 
-          <Hero variant="stage" />
-          <BrandExperience variant="stage" />
-          <WebsiteBuilder variant="stage" />
-          <WebsitePreview variant="stage" />
+          {isIntro ? (
+            <>
+              <Hero variant="stage" />
+              <BrandExperience variant="stage" />
+            </>
+          ) : (
+            <>
+              <WebsiteBuilder variant="stage" />
+              <WebsitePreview variant="stage" />
+            </>
+          )}
         </div>
       </div>
     </section>

@@ -22,11 +22,11 @@ export default function Services() {
   );
 
   return (
-    <section ref={rootRef} className="services" id="services" data-scene="5" aria-labelledby="services-title">
+    <section ref={rootRef} className="services" id="services" data-scene="6" aria-labelledby="services-title">
       <div className="services__intro container">
         <SectionHeading
           id="services-title"
-          label="03 / Ce que je peux créer pour vous"
+          label="04 / Ce que je peux créer pour vous"
           lines={['Le bon site.', 'Pour le bon besoin.']}
         />
         <p className="services__note">
@@ -48,7 +48,7 @@ export default function Services() {
           ))}
         </ol>
       </div>
-      <SceneTransition variant="arcs" colors={['#b59bfa', '#141417']} />
+      <SceneTransition variant="arcs" colors={['#b59bfa', '#faf8f3']} />
     </section>
   );
 }

@@ -14,8 +14,8 @@ export default function WebsiteBuilder({ variant = 'flow' }) {
   };
 
   return (
-    <section className={`builder builder--${variant}`} data-scene={isFlow ? 3 : undefined} aria-labelledby="builder-title">
-      <p className="builder__label label">01 / De l’idée au site</p>
+    <section className={`builder builder--${variant}`} data-scene={isFlow ? 4 : undefined} aria-labelledby="builder-title">
+      <p className="builder__label label">02 / De l’idée au site</p>
       <h2 className="builder__title" id="builder-title">
         <span className="line-mask">
           <span className="line-mask__inner">Un site, ça se</span>

@@ -1,6 +1,6 @@
 .scene-transition {
   position: relative;
-  height: 60svh;
+  height: 45svh;
   margin-bottom: -1px; /* pas de liseré entre deux sections */
   overflow: hidden;
 }

@@ -55,9 +55,10 @@
 
 .preview--stage .preview__title {
   position: absolute;
+  width: 540px; /* le mot de remplacement peut être plus long que l'original */
   top: 172px;
   left: 64px;
-  font-size: 86px; /* « Mémorable. » s’arrête ≈ 90px avant le navigateur (x = 626) */
+  font-size: 86px; /* le titre s’arrête ≈ 90px avant le navigateur (x = 626) */
 }
 
 .preview--stage .preview__text {
@@ -133,6 +134,7 @@
 }
 
 .story--portrait .preview--stage .preview__title {
+  width: 354px;
   top: 108px;
   left: 18px;
   font-size: 52px;

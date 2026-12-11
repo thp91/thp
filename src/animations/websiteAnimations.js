@@ -2,18 +2,7 @@
  * Scènes 02 → 04 : les formes deviennent une grille, puis les composants d'un vrai site,
  * qui se transforme enfin en version mobile.
  */
-export function addBuildScene(tl, { q, root, pieces, cardPiece, states, layout }, start) {
-  tl.to(q('.brand__label, .brand__title, .brand__text, .brand__hint'), {
-    y: -60,
-    autoAlpha: 0,
-    duration: 0.4,
-    stagger: 0.03,
-    ease: 'power2.in',
-  }, start)
-    // Sous le noir, le fond devient lavande ; l'iris se referme sur la grille
-    .fromTo(root, { backgroundColor: '#faf8f3' }, { backgroundColor: '#e6dcff', duration: 0.1, ease: 'none', immediateRender: false }, start - 0.2)
-    .to(q('.story__night'), { clipPath: `circle(0% at ${layout.iris})`, duration: 0.6, ease: 'power2.out' }, start + 0.15);
-
+export function addBuildScene(tl, { q, pieces, cardPiece, states }, start) {
   // Chaque lettre rejoint sa case de la grille et devient un bloc plein
   pieces.forEach(({ id, element }) => {
     const { borderRadius, ...rect } = states[id].tile;
@@ -169,7 +158,7 @@ export function addResponsiveScene(tl, { q, root, layout, pieces, cardPiece, mea
     );
   });
 
-  // Pendant la recomposition, le titre se réécrit : « Visible. Mémorable. » → « Adapté. Partout. »
+  // Pendant la recomposition, le titre se réécrit : « Un site complet. » → « Même sur mobile. »
   q('.preview__line').forEach((line, index) => {
     const at = moveAt + 0.15 + index * 0.12;
     snap(tl, line.querySelector('.preview__word--to'), { autoAlpha: 1 }, at);
