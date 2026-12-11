@@ -1,4 +1,5 @@
 import { gsap } from '../lib/gsap';
+import { createSurfaceTrack } from '../lib/surfaceTrack';
 import { createCommitmentsAnimations } from './commitmentsAnimations';
 import { createEducationAnimations } from './educationAnimations';
 
@@ -45,10 +46,18 @@ export function createAboutTimeline(root, { wide = false } = {}) {
     if (role) tl.from(role, { y: 12, autoAlpha: 0, duration: 0.4 }, at + 0.5);
   });
 
-  const cleanupEducation = createEducationAnimations(root, { wide });
+  // Le noir se teinte pendant la formation (violet → corail, comme le curseur), puis revient
+  const surface = createSurfaceTrack(root, '#141417');
+  surface.to('#221a3d', { trigger: q('.education')[0], start: 'top 80%', end: 'top 30%' });
+  const onProgress = surface.follow(['#33193a', '#42191f']);
+
+  const cleanupEducation = createEducationAnimations(root, { wide, onProgress });
+  surface.to('#141417', { trigger: q('.commitments')[0], start: 'top 75%', end: 'top 25%' });
+
   const cleanupCommitments = createCommitmentsAnimations(root);
 
   return () => {
+    surface.cleanup();
     cleanupEducation();
     cleanupCommitments();
   };

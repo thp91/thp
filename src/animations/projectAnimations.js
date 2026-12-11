@@ -1,4 +1,5 @@
-import { gsap, ScrollTrigger } from '../lib/gsap';
+import { gsap } from '../lib/gsap';
+import { createSurfaceTrack } from '../lib/surfaceTrack';
 
 /**
  * Scène 07 : pile de fiches collantes (position: sticky, sans épinglage GSAP).
@@ -25,6 +26,8 @@ export function createProjectsStack(root) {
     ease: 'none',
     scrollTrigger: { trigger: root, start: 'top 80%', end: 'top 30%', scrub: 0.6 },
   });
+
+  const surface = createSurfaceTrack(root, '#faf8f3');
 
   items.forEach((item, index) => {
     const card = item.querySelector('.projects__card');
@@ -57,17 +60,12 @@ export function createProjectsStack(root) {
         .to(item.querySelector('.projects__shade'), { opacity: 0.35, duration: 1 }, 0);
     }
 
-    // Teinte de fond du projet au premier plan
-    ScrollTrigger.create({
-      trigger: stack,
-      start: at(index, '55%'),
-      end: next ? at(index + 1, '55%') : 'bottom top',
-      onToggle: (self) => {
-        if (self.isActive) gsap.to(root, { backgroundColor: item.dataset.tint, duration: 0.6, overwrite: 'auto' });
-      },
-      onLeaveBack: () => index === 0 && gsap.to(root, { backgroundColor: '#faf8f3', duration: 0.6, overwrite: 'auto' }),
-    });
+    // Le fond prend la teinte du projet pendant que sa fiche monte
+    surface.to(item.dataset.tint, { trigger: stack, start: at(index, '80%'), end: at(index, '20%') });
   });
 
-  return () => gsap.set(root, { clearProps: 'backgroundColor' });
+  // Retour au crème avant la section suivante
+  surface.to('#faf8f3', { trigger: root, start: 'bottom 110%', end: 'bottom 70%' });
+
+  return surface.cleanup;
 }

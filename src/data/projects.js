@@ -31,7 +31,7 @@ export const PROJECTS = [
     result: null,
     image: nutrimuscle,
     url: 'https://www.nutrimuscle.com/',
-    tint: '#eceef0',
+    tint: '#ccd5de',
   },
   {
     id: 'bon-parfumeur',
@@ -45,7 +45,7 @@ export const PROJECTS = [
     result: null,
     image: bonParfumeur,
     url: 'https://www.bonparfumeur.com/fr',
-    tint: '#e8efe9',
+    tint: '#c5dccb',
   },
   {
     id: 'moulin-de-balme',
@@ -59,7 +59,7 @@ export const PROJECTS = [
     result: null,
     image: moulinDeBalme,
     url: 'https://www.moulin-de-balme.fr/',
-    tint: '#f3ece4',
+    tint: '#ead3b8',
   },
   {
     id: 'chateau-l-arc',
@@ -73,6 +73,6 @@ export const PROJECTS = [
     result: null,
     image: chateauLArc,
     url: 'https://chateau-l-arc.vercel.app/',
-    tint: '#e6ece4',
+    tint: '#b9d0ae',
   },
 ];

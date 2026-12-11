@@ -2,12 +2,18 @@
  * Scène 01 → 02 : la composition d'entrée s'efface, le fond passe au noir,
  * le logo s'agrandit puis ses lettres se détachent ; DESIGN × CODE s'installe.
  */
-export function addBrandScene(tl, { q, pieces, states }) {
+export function addBrandScene(tl, { q, pieces, states, layout }) {
   const start = 0;
 
   tl.to(q('.hero__content'), { y: -90, autoAlpha: 0, duration: 0.5, ease: 'power2.in' }, start)
     .to(q('.hero__aside, .hero__hint'), { y: -50, autoAlpha: 0, duration: 0.4, ease: 'power2.in' }, start + 0.05)
-    .to(q('.story__night'), { autoAlpha: 1, duration: 0.6, ease: 'none' }, start + 0.2);
+    // Le noir s'ouvre en iris depuis le logo (un fondu passerait par le gris)
+    .fromTo(
+      q('.story__night'),
+      { clipPath: `circle(0% at ${layout.iris})` },
+      { clipPath: `circle(125% at ${layout.iris})`, duration: 0.75, ease: 'power2.in' },
+      start + 0.1,
+    );
 
   // Le logo prend toute la place (Figma 10:12)…
   pieces.forEach(({ id, element }) => {

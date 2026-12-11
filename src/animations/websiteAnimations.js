@@ -2,7 +2,7 @@
  * Scènes 02 → 04 : les formes deviennent une grille, puis les composants d'un vrai site,
  * qui se transforme enfin en version mobile.
  */
-export function addBuildScene(tl, { q, pieces, cardPiece, states }, start) {
+export function addBuildScene(tl, { q, root, pieces, cardPiece, states, layout }, start) {
   tl.to(q('.brand__label, .brand__title, .brand__text, .brand__hint'), {
     y: -60,
     autoAlpha: 0,
@@ -10,7 +10,9 @@ export function addBuildScene(tl, { q, pieces, cardPiece, states }, start) {
     stagger: 0.03,
     ease: 'power2.in',
   }, start)
-    .to(q('.story__night'), { autoAlpha: 0, duration: 0.5, ease: 'none' }, start + 0.15);
+    // Sous le noir, le fond devient lavande ; l'iris se referme sur la grille
+    .fromTo(root, { backgroundColor: '#faf8f3' }, { backgroundColor: '#e6dcff', duration: 0.1, ease: 'none', immediateRender: false }, start - 0.2)
+    .to(q('.story__night'), { clipPath: `circle(0% at ${layout.iris})`, duration: 0.6, ease: 'power2.out' }, start + 0.15);
 
   // Chaque lettre rejoint sa case de la grille et devient un bloc plein
   pieces.forEach(({ id, element }) => {
@@ -45,7 +47,7 @@ export function addBuildScene(tl, { q, pieces, cardPiece, states }, start) {
   return start + 1.6; // incluant un court temps de pause sur la grille
 }
 
-export function addRevealScene(tl, { q, pieces, cardPiece, states, layout }, start) {
+export function addRevealScene(tl, { q, root, pieces, cardPiece, states, layout }, start) {
   const frameRadius = `${Math.round((16 * layout.browser.width) / 741)}px`;
 
   tl.to(q('.builder__label, .builder__title, .builder__text, .builder__actions'), {
@@ -61,6 +63,8 @@ export function addRevealScene(tl, { q, pieces, cardPiece, states, layout }, sta
       ease: 'power2.in',
       stagger: { each: 0.012, from: 'random' },
     }, start);
+
+  tl.to(root, { backgroundColor: '#ffdcd5', duration: 0.9, ease: 'none' }, start + 0.1);
 
   // Le cadre du navigateur se déploie…
   tl.fromTo(
@@ -112,7 +116,7 @@ const snap = (tl, targets, vars, at) => tl.to(targets, { ...vars, duration: 0.01
  * - les textes s'effacent pendant le déplacement et réapparaissent recomposés.
  * Les cibles sont mesurées sur la maquette du téléphone (relais au pixel près).
  */
-export function addResponsiveScene(tl, { q, layout, pieces, cardPiece, measure }, start) {
+export function addResponsiveScene(tl, { q, root, layout, pieces, cardPiece, measure }, start) {
   const { hideOnPhone } = layout.responsive;
   const device = q('.story__browser');
   const morph = q('.story__morph')[0];
@@ -138,6 +142,9 @@ export function addResponsiveScene(tl, { q, layout, pieces, cardPiece, measure }
     borderRadius: `0px 0px ${radius}px ${radius}px`,
   };
   const screen = measure('.story__phone [data-phone="screen"]');
+
+  // Retour au crème, qui se prolonge dans la section suivante
+  tl.to(root, { backgroundColor: '#faf8f3', duration: 1.2, ease: 'none' }, start + 0.2);
 
   // 1. Les textes du site desktop s'effacent : il ne reste que sa structure
   tl.to(q('.story__browser .browser-mockup__content, .story__browser .browser-mockup__dot'), { autoAlpha: 0, duration: 0.25, stagger: 0.01 }, start);

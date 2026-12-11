@@ -113,7 +113,7 @@ export default function StoryStage({ layout: layoutName }) {
         };
       };
 
-      const ctx = { q, pieces, cardPiece, states, layout, measure };
+      const ctx = { q, root, pieces, cardPiece, states, layout, measure };
       let time = addBrandScene(tl, ctx);
       time = addBuildScene(tl, ctx, time);
       time = addRevealScene(tl, ctx, time);

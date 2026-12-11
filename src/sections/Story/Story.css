@@ -25,8 +25,7 @@
   position: absolute;
   inset: 0;
   background-color: var(--color-night);
-  opacity: 0;
-  visibility: hidden;
+  clip-path: circle(0%);
 }
 
 /* Repère de la maquette (1440 × 900) mis à l'échelle de la fenêtre */

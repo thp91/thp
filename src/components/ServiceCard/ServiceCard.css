@@ -25,20 +25,8 @@
 .service-card__verb {
   padding: 0.3rem 0.65rem;
   border-radius: var(--radius-pill);
-  color: var(--color-ink);
-}
-
-.service-card--ink .service-card__verb {
   background-color: var(--color-ink);
   color: var(--color-cream);
-}
-
-.service-card--lavender .service-card__verb {
-  background-color: var(--color-lavender);
-}
-
-.service-card--coral .service-card__verb {
-  background-color: var(--color-coral);
 }
 
 .service-card__title {

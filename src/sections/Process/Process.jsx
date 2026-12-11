@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { addLayoutAnimation, gsap, LAYOUT_QUERIES, useGSAP } from '../../lib/gsap';
 import { PROCESS_STEPS } from '../../data/process';
 import SectionHeading from '../../components/SectionHeading/SectionHeading';
+import SceneTransition from '../../components/SceneTransition/SceneTransition';
 import ProcessVisual from '../../components/ProcessVisual/ProcessVisual';
 import FAQ from '../FAQ/FAQ';
 import { createProcessTimeline } from '../../animations/processAnimations';
@@ -63,6 +64,7 @@ export default function Process() {
 
         <FAQ />
       </div>
+      <SceneTransition variant="arcs" colors={['#b59bfa', '#ff6c5c', '#141417']} />
     </section>
   );
 }

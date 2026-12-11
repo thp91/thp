@@ -1,4 +1,5 @@
-import { gsap, ScrollTrigger } from '../lib/gsap';
+import { gsap } from '../lib/gsap';
+import { createSurfaceTrack } from '../lib/surfaceTrack';
 
 /**
  * Galerie horizontale épinglée (desktop et mobile) : la piste défile au scroll,
@@ -43,6 +44,8 @@ export function createHorizontalGallery(root, { block, media, reveal }) {
     },
   });
 
+  const surface = createSurfaceTrack(root, '#faf8f3');
+
   slides.forEach((slide) => {
     const visual = slide.querySelector(media);
 
@@ -86,20 +89,17 @@ export function createHorizontalGallery(root, { block, media, reveal }) {
       },
     );
 
-    // Teinte de fond propre à la diapositive au centre de l'écran
-    ScrollTrigger.create({
+    // Le fond glisse vers la teinte de la diapositive à mesure qu'elle arrive
+    surface.to(slide.dataset.tint, {
       trigger: slide,
       containerAnimation: horizontal,
-      start: 'left 60%',
-      end: 'right 40%',
-      onToggle: (self) => {
-        if (self.isActive) gsap.to(root, { backgroundColor: slide.dataset.tint, duration: 0.6, overwrite: 'auto' });
-      },
+      start: 'left 90%',
+      end: 'left 25%',
     });
   });
 
   return {
     horizontal,
-    cleanup: () => gsap.set(root, { clearProps: 'backgroundColor' }),
+    cleanup: surface.cleanup,
   };
 }

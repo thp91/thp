@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { addLayoutAnimation, gsap, useGSAP } from '../../lib/gsap';
 import { SERVICES } from '../../data/services';
 import SectionHeading from '../../components/SectionHeading/SectionHeading';
+import SceneTransition from '../../components/SceneTransition/SceneTransition';
 import ServiceCard from '../../components/ServiceCard/ServiceCard';
 import { createServicesGallery } from '../../animations/servicesAnimations';
 import './Services.css';
@@ -47,6 +48,7 @@ export default function Services() {
           ))}
         </ol>
       </div>
+      <SceneTransition variant="arcs" colors={['#b59bfa', '#141417']} />
     </section>
   );
 }

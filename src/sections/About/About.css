@@ -1,12 +1,14 @@
 .about {
   position: relative;
   overflow-x: clip; /* les noms arrivent depuis la droite : pas de défilement horizontal */
-  padding-block: var(--section-space);
+  padding-top: var(--section-space);
+  --color-line-dark: rgba(250, 248, 243, 0.14); /* visible sur les nuits teintées */
   background-color: var(--color-night);
   color: var(--color-cream);
 }
 
 .about__inner {
+  padding-bottom: var(--section-space);
   display: flex;
   flex-direction: column;
   gap: clamp(2.5rem, 5vw, 4rem);

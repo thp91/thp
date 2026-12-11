@@ -1,9 +1,14 @@
 .process {
+  --color-muted: #3f3d3b; /* lisible sur les fonds teintés */
+  --color-line: rgba(30, 30, 31, 0.14);
+  position: relative;
   overflow-x: clip;
-  padding-block: var(--section-space);
+  padding-top: var(--section-space);
+  background-color: var(--color-cream);
 }
 
 .process__inner {
+  padding-bottom: var(--section-space);
   display: grid;
   gap: clamp(2.5rem, 5vw, 4rem);
 }

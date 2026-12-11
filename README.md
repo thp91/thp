@@ -63,6 +63,8 @@ src/
 | 08 Processus + FAQ | L'illustration reste visible (sticky) et évolue au fil des étapes : échange (bulles), conception (maquette en pointillés + palette), développement (blocs qui se remplissent, `</>`), mise en ligne (navigateur, « En ligne », téléphone). Le fil se remplit et chaque étape s'active. FAQ claire en accordéon, sur deux colonnes. | Identique, illustration compacte en haut |
 | 09 Contact | Mots qui prennent leur place, logo qui réapparaît, ligne qui souligne le CTA, courbes du H qui remontent. | Identique |
 
+Couleurs de fond : chaque teinte est calculée à partir du défilement (`lib/surfaceTrack.js`), dans les deux sens. Entre clair et sombre, pas de fondu (il passerait par le gris) : le changement se fait par la forme, avec l'iris du logo à l'accueil et `components/SceneTransition` (arcs colorés, tuiles) entre les sections.
+
 Transverse : curseur personnalisé (pointeur précis uniquement, « VOIR » sur les projets ayant un lien, contraste automatique), boutons magnétiques avec remplissage, soulignement dynamique de la navigation, en-tête qui se masque au scroll et s'adapte aux fonds sombres, indicateur `0X / 09` + barre de progression.
 
 ## À personnaliser

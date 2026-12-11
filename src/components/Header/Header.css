@@ -6,8 +6,8 @@
   background-color: var(--header-surface, var(--color-cream));
   color: var(--color-ink);
   transition:
-    color var(--duration-medium) var(--ease-out),
-    background-color var(--duration-medium) var(--ease-out);
+    color 0.15s linear,
+    background-color 0.15s linear;
 }
 
 .header--dark {

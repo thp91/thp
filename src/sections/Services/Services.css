@@ -1,4 +1,5 @@
 .services {
+  --color-muted: #3f3d3b; /* lisible sur les fonds teintés */
   position: relative;
   padding-block: var(--section-space);
   background-color: var(--color-cream);

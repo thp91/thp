@@ -73,7 +73,7 @@ const SCENE_BUILDS = {
  * années d'entrée. En paysage, la piste est épinglée le temps du parcours (si elle tient
  * dans l'écran).
  */
-export function createEducationAnimations(root, { wide = false } = {}) {
+export function createEducationAnimations(root, { wide = false, onProgress } = {}) {
   const block = root.querySelector('.education');
   if (!block) return () => {};
   const q = gsap.utils.selector(block);
@@ -122,6 +122,7 @@ export function createEducationAnimations(root, { wide = false } = {}) {
   const render = (p) => {
     block.style.setProperty('--progress', p.toFixed(4));
     yearLabel.textContent = yearAt(p);
+    onProgress?.(p);
     stops.forEach((stop, i) => {
       stop.classList.toggle('education__stop--active', p >= marks[i].at - 0.01);
       const tl = builds[i];

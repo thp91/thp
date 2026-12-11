@@ -1,4 +1,5 @@
 import { gsap, ScrollTrigger } from '../lib/gsap';
+import { createSurfaceTrack } from '../lib/surfaceTrack';
 
 /** Temps (dans la timeline) où chaque étape prend le relais. */
 const STEP_TIMES = [0, 1.6, 3, 4.5];
@@ -61,6 +62,10 @@ export function createProcessTimeline(root, { wide = true } = {}) {
     scrollTrigger: { trigger: root, start: 'top 80%', end: 'top 40%', scrub: 0.7 },
   });
 
+  // Le fond avance avec le projet : l'idée (crème), la maquette (lavande), la mise en ligne (corail)
+  const surface = createSurfaceTrack(root, '#faf8f3');
+  const tint = surface.follow(['#e6dcff', '#d5c7ff', '#ffc4ba']);
+
   if (wide) {
     const tl = gsap.timeline({
       defaults: { ease: 'power2.inOut', duration: 1 },
@@ -69,7 +74,10 @@ export function createProcessTimeline(root, { wide = true } = {}) {
         start: 'top 70%',
         end: 'bottom 60%',
         scrub: 0.7,
-        onUpdate: (self) => stepsList.style.setProperty('--progress', self.progress.toFixed(3)),
+        onUpdate: (self) => {
+          stepsList.style.setProperty('--progress', self.progress.toFixed(3));
+          tint(self.progress);
+        },
       },
     });
     addVisualStates(tl, v);
@@ -94,6 +102,7 @@ export function createProcessTimeline(root, { wide = true } = {}) {
         scrub: 0.7,
         onUpdate: (self) => {
           stepsList.style.setProperty('--progress', self.progress.toFixed(3));
+          tint(self.progress);
           // Position de défilement (et non temps lissé de la timeline, en léger retard)
           const time = self.progress * tl.duration();
           const index = STEP_TIMES.filter((stepTime) => time >= stepTime - 0.05).length - 1;
@@ -115,6 +124,8 @@ export function createProcessTimeline(root, { wide = true } = {}) {
     setActive(0);
   }
 
+  surface.to('#faf8f3', { trigger: q('.faq')[0], start: 'top 90%', end: 'top 45%' });
+
   gsap.from(q('.faq__item'), {
     y: 40,
     autoAlpha: 0,
@@ -124,6 +135,7 @@ export function createProcessTimeline(root, { wide = true } = {}) {
   });
 
   return () => {
+    surface.cleanup();
     stepsList.style.removeProperty('--progress');
     steps.forEach((step) => step.classList.remove('process__step--active'));
   };

@@ -1,0 +1,30 @@
+.scene-transition {
+  position: relative;
+  height: 60svh;
+  margin-bottom: -1px; /* pas de liseré entre deux sections */
+  overflow: hidden;
+}
+
+.scene-transition__arc {
+  position: absolute;
+  inset: 0;
+}
+
+.scene-transition--tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 1fr;
+}
+
+@media (min-aspect-ratio: 1/1) {
+  .scene-transition--tiles {
+    grid-template-columns: repeat(8, 1fr);
+  }
+}
+
+/* Sans animation : changement de section classique */
+@media (prefers-reduced-motion: reduce) {
+  .scene-transition {
+    display: none;
+  }
+}

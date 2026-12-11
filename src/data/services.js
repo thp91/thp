@@ -11,7 +11,7 @@ export const SERVICES = [
     description:
       'Un site professionnel pour présenter votre activité et permettre à vos visiteurs de vous contacter.',
     tone: 'ink',
-    tint: '#f1efe8',
+    tint: '#faf8f3',
     idealFor:
       'Artisans, indépendants, commerces de proximité, restaurants, professions libérales, associations.',
   },
@@ -23,7 +23,7 @@ export const SERVICES = [
     description:
       'Un site capable d’accueillir de nouvelles pages, réalisations, actualités ou fonctionnalités.',
     tone: 'lavender',
-    tint: '#efe9ff',
+    tint: '#d5c7ff',
     idealFor:
       'Les activités qui publient régulièrement, présentent leurs réalisations ou prévoient de se développer.',
   },
@@ -35,7 +35,7 @@ export const SERVICES = [
     description:
       'Une boutique en ligne pour présenter vos produits, recevoir des commandes et encaisser les paiements en toute sécurité.',
     tone: 'coral',
-    tint: '#ffe9e4',
+    tint: '#ffb8ad',
     idealFor:
       'Les créateurs, commerçants et producteurs qui veulent vendre en ligne, en complément ou à la place d’une boutique physique.',
   },

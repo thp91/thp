@@ -9,6 +9,7 @@ import { TILES } from '../data/tiles';
 export const STORY_LAYOUTS = {
   landscape: {
     size: { width: 1440, height: 900 },
+    iris: '82% 34%', // centre du logo d'accueil, d'où s'ouvre le noir
     heroLogo: { x: 990, y: 204, scale: 405 / 1090 }, // Figma 10:7
     brandLogo: { x: 164, y: 177, scale: 1 }, // Figma 10:12
     // Lettres détachées : écartement horizontal, le P grandit
@@ -27,6 +28,7 @@ export const STORY_LAYOUTS = {
   },
   portrait: {
     size: { width: 390, height: 700 },
+    iris: '44% 80%',
     heroLogo: { x: 20, y: 491, scale: 300 / 1090 }, // même marge gauche que les textes
     brandLogo: { x: 8, y: 150, scale: 374 / 1090 },
     // Lettres détachées : elles se réorganisent en colonne, en zigzag autour des mots
