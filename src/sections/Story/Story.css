@@ -44,6 +44,16 @@
   transform: translate(-50%, -50%) scale(var(--stage-scale, 1));
 }
 
+/* Calques de texte superposés, même transparents : ils laissent passer le clic vers les boutons */
+.story__canvas > section {
+  pointer-events: none;
+}
+
+.story__canvas > section a,
+.story__canvas > section button {
+  pointer-events: auto;
+}
+
 .story__visuals {
   position: absolute;
   inset: 0;

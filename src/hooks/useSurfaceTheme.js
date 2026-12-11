@@ -17,6 +17,7 @@ export default function useSurfaceTheme(ref, getPoint, onSurface) {
     const element = ref.current;
     let activeUntil = 0;
     let lastColor = '';
+    let settleTimer;
 
     const update = () => {
       const [x, y] = getPoint(element.getBoundingClientRect());
@@ -32,6 +33,9 @@ export default function useSurfaceTheme(ref, getPoint, onSurface) {
     };
     const wake = () => {
       activeUntil = performance.now() + 1500;
+      // Dernier contrôle à l'arrêt, même si le navigateur a sauté des images
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(update, 300);
     };
 
     ScrollTrigger.create({ start: 0, end: 'max', onUpdate: wake });
@@ -41,6 +45,7 @@ export default function useSurfaceTheme(ref, getPoint, onSurface) {
     update();
 
     return () => {
+      clearTimeout(settleTimer);
       gsap.ticker.remove(tick);
       ScrollTrigger.removeEventListener('refresh', wake);
     };
