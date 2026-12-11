@@ -1,4 +1,4 @@
-import { gsap } from '../lib/gsap';
+import { gsap, ScrollTrigger } from '../lib/gsap';
 import { createSurfaceTrack } from '../lib/surfaceTrack';
 
 /**
@@ -11,6 +11,16 @@ export function createProjectsStack(root) {
   const q = gsap.utils.selector(root);
   const items = q('.projects__item');
   const stack = q('.projects__stack')[0];
+
+  // Fiche plus haute que l'écran : elle se colle par le bas, pour être lue en entier avant d'être recouverte
+  const fitSticky = () =>
+    items.forEach((item) => {
+      item.style.top = '';
+      const top = document.documentElement.clientHeight - item.offsetHeight - 12;
+      if (top < parseFloat(getComputedStyle(item).top)) item.style.top = `${top}px`;
+    });
+  fitSticky();
+  ScrollTrigger.addEventListener('refreshInit', fitSticky);
 
   // Les fiches sont « sticky » : leur position mesurée change une fois collées.
   // Les déclencheurs s'appuient donc sur la pile (non collante) + la position naturelle de chaque fiche.
@@ -67,5 +77,9 @@ export function createProjectsStack(root) {
   // Retour au crème avant la section suivante
   surface.to('#faf8f3', { trigger: root, start: 'bottom 110%', end: 'bottom 70%' });
 
-  return surface.cleanup;
+  return () => {
+    ScrollTrigger.removeEventListener('refreshInit', fitSticky);
+    items.forEach((item) => item.style.removeProperty('top'));
+    surface.cleanup();
+  };
 }

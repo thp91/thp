@@ -154,9 +154,10 @@
 .project-card__link {
   justify-self: start;
   display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   gap: 0.5rem;
-  margin-top: 0.75rem;
-  padding-block: 0.4rem;
+  margin-top: 0.4rem;
   font-size: var(--font-size-small);
   font-weight: var(--font-weight-bold);
   letter-spacing: var(--letter-spacing-label);

@@ -125,7 +125,7 @@
 
 .contact__email {
   align-self: flex-start;
-  font-size: var(--font-size-lead);
+  font-size: clamp(1rem, 0.6rem + 2vw, 1.375rem); /* tient sur une ligne dès 320px */
   font-weight: var(--font-weight-bold);
   background-image: linear-gradient(currentColor, currentColor);
   background-position: 0 100%;
@@ -252,5 +252,12 @@
   .contact__field--wide,
   .contact__submit {
     grid-column: 1 / -1;
+  }
+}
+
+/* Les plus petits téléphones : « COMMENCE » tient dans la largeur */
+@media (max-width: 400px) {
+  .contact__title {
+    font-size: clamp(2.5rem, 13.2vw, 3.25rem);
   }
 }

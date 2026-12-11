@@ -8,17 +8,18 @@ import StoryFlow from './StoryFlow';
  * - `intro` : accueil, puis DESIGN × CODE ;
  * - `build` : le logo devient une grille, puis un site, sur ordinateur et mobile.
  * Composées pour le paysage (desktop, tablette) ou le portrait (mobile).
- * Si l'utilisateur réduit les animations : les mêmes contenus en sections classiques.
+ * Animations réduites ou téléphone à l'horizontale : les mêmes contenus en sections classiques.
  */
 export default function Story({ part }) {
   const wide = useMediaQuery(LAYOUT_QUERIES.wide);
   const reduce = useMediaQuery(LAYOUT_QUERIES.reduce);
+  const short = useMediaQuery(LAYOUT_QUERIES.short);
   const layout = wide ? 'landscape' : 'portrait';
 
   // Conteneur stable : ScrollTrigger enveloppe la scène épinglée, React ne doit pas en dépendre
   return (
     <div className="story-root">
-      {reduce ? <StoryFlow part={part} /> : <StoryStage key={layout} layout={layout} part={part} />}
+      {reduce || short ? <StoryFlow part={part} /> : <StoryStage key={layout} layout={layout} part={part} />}
     </div>
   );
 }

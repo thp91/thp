@@ -30,6 +30,9 @@ const SCENE_MARKERS = {
   ],
 };
 
+/** Hauteur de l'en-tête mobile + marge, à laisser libre en composition portrait. */
+const HEADER_CLEARANCE = 76;
+
 /** Durée de défilement de chaque partie. */
 const SCROLL_LENGTH = { intro: '+=130%', build: '+=340%' };
 
@@ -48,8 +51,14 @@ export default function StoryStage({ layout: layoutName, part }) {
     const root = rootRef.current;
     const probe = root.querySelector('.story__probe');
     const fit = () => {
-      const scale = Math.min(window.innerWidth / layout.size.width, probe.offsetHeight / layout.size.height);
+      const { width, height, safeTop = 0 } = layout.size;
+      const available = probe.offsetHeight;
+      const reserved = safeTop ? HEADER_CLEARANCE : 0;
+      const scale = Math.min(window.innerWidth / width, (available - reserved) / (height - safeTop));
+      // Petits écrans : la scène descend juste assez pour que le premier texte passe sous l'en-tête
+      const shift = Math.max(0, reserved - ((available - height * scale) / 2 + safeTop * scale));
       root.style.setProperty('--stage-scale', scale.toFixed(4));
+      root.style.setProperty('--stage-shift', `${shift.toFixed(1)}px`);
     };
     fit();
     window.addEventListener('resize', fit);

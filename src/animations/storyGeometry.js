@@ -27,7 +27,7 @@ export const STORY_LAYOUTS = {
     },
   },
   portrait: {
-    size: { width: 390, height: 700 },
+    size: { width: 390, height: 700, safeTop: 72 }, // safeTop : début du premier texte
     iris: '44% 80%',
     heroLogo: { x: 20, y: 491, scale: 300 / 1090 }, // même marge gauche que les textes
     brandLogo: { x: 8, y: 150, scale: 374 / 1090 },
@@ -42,7 +42,7 @@ export const STORY_LAYOUTS = {
         p: { x: 24 - 767.844 * 0.42, y: 428 },
       },
     },
-    grid: { x: 35, y: 326, step: 66, size: 56, roundRadius: 27, squareRadius: 6 },
+    grid: { x: 35, y: 318, step: 66, size: 56, roundRadius: 27, squareRadius: 6 },
     browser: { x: 20, y: 318, width: 350 },
     responsive: {
       hideOnPhone: '.preview__text',

@@ -37,7 +37,7 @@
 /* Repère de la maquette (1440 × 900) mis à l'échelle de la fenêtre */
 .story__canvas {
   position: absolute;
-  top: 50svh;
+  top: calc(50svh + var(--stage-shift, 0px));
   left: 50%;
   width: 1440px;
   height: 900px;
@@ -149,7 +149,7 @@
 }
 
 .story--portrait .story__grid {
-  top: 326px;
+  top: 318px;
   left: 35px;
   width: 320px;
 }
@@ -168,4 +168,37 @@
   top: 236px;
   left: 97.5px; /* centré : (390 − 195) / 2 */
   width: 195px;
+}
+
+/* Cible tactile confortable une fois la scène réduite */
+.story--portrait .magnetic-button {
+  min-height: 56px;
+}
+
+/* ---------- Sections classiques (StoryFlow) ---------- */
+.story-flow .builder--flow {
+  background-color: #e6dcff; /* suite des tuiles lavande de « À propos » */
+}
+
+/* Téléphone à l'horizontale (LAYOUT_QUERIES.short) : titre, texte et bouton tiennent sur le premier écran */
+@media (max-height: 499px) and (min-width: 560px) and (min-aspect-ratio: 1/1) {
+  .story-flow .hero__title,
+  .story-flow .builder__title,
+  .story-flow .preview__title {
+    font-size: 3rem;
+  }
+
+  .story-flow .hero--flow {
+    padding-top: calc(var(--header-height) + 1.5rem);
+  }
+
+  .story-flow .hero__content {
+    gap: 1rem;
+  }
+
+  .story-flow .brand--flow,
+  .story-flow .builder--flow,
+  .story-flow .preview--flow {
+    padding-block: 5rem;
+  }
 }

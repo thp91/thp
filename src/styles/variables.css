@@ -62,3 +62,10 @@
     --header-height: 4rem;
   }
 }
+
+/* Téléphone à l'horizontale (LAYOUT_QUERIES.short) */
+@media (max-height: 499px) and (min-width: 560px) and (min-aspect-ratio: 1/1) {
+  :root {
+    --header-height: 3.75rem;
+  }
+}

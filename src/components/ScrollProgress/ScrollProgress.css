@@ -45,7 +45,8 @@
   transform-origin: left center;
 }
 
-@media (max-width: 767px) {
+/* Masqué dès qu'il recouvrirait le contenu : mobile, tablette, téléphone à l'horizontale */
+@media (max-width: 1023px), (max-height: 499px) {
   .scroll-progress {
     display: none;
   }

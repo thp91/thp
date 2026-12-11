@@ -196,3 +196,22 @@
     }
   }
 }
+
+/* Téléphone à l'horizontale (LAYOUT_QUERIES.short) */
+@media (max-height: 499px) and (min-width: 560px) and (min-aspect-ratio: 1/1) and (prefers-reduced-motion: no-preference) {
+  .process__story {
+    flex-direction: row;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .process__visual {
+    flex: 0 0 auto;
+    width: min(44%, 88svh);
+    margin: 0;
+  }
+
+  .process__steps {
+    flex: 1 1 0;
+  }
+}

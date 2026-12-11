@@ -96,7 +96,7 @@
 .story--portrait .builder--stage .builder__label {
   top: 84px;
   left: 20px;
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .story--portrait .builder--stage .builder__title {
@@ -115,13 +115,13 @@
 }
 
 .story--portrait .builder--stage .builder__actions {
-  top: 652px;
+  top: 646px;
   left: 20px;
 }
 
 .story--portrait .builder--stage .builder__actions .magnetic-button {
   width: 350px;
-  min-height: 44px;
+  min-height: 52px;
   padding: 0.75rem 1.25rem;
   font-size: 12.5px;
 }
