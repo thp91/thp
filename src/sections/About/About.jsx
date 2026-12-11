@@ -1,7 +1,6 @@
 import { useRef } from 'react';
 import { addLayoutAnimation, gsap, useGSAP } from '../../lib/gsap';
 import { EXPERIENCES } from '../../data/experience';
-import Commitments from './Commitments';
 import Education from './Education';
 import SectionHeading from '../../components/SectionHeading/SectionHeading';
 import SceneTransition from '../../components/SceneTransition/SceneTransition';
@@ -93,8 +92,6 @@ export default function About() {
         </div>
 
         <Education />
-
-        <Commitments />
       </div>
       <SceneTransition variant="tiles" colors={['#b59bfa', '#faf8f3', '#ff6c5c', '#faf8f3']} />
     </section>

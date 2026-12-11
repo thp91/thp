@@ -1,6 +1,5 @@
 import { gsap } from '../lib/gsap';
 import { createSurfaceTrack } from '../lib/surfaceTrack';
-import { createCommitmentsAnimations } from './commitmentsAnimations';
 import { createEducationAnimations } from './educationAnimations';
 
 /**
@@ -52,13 +51,10 @@ export function createAboutTimeline(root, { wide = false } = {}) {
   const onProgress = surface.follow(['#33193a', '#42191f']);
 
   const cleanupEducation = createEducationAnimations(root, { wide, onProgress });
-  surface.to('#141417', { trigger: q('.commitments')[0], start: 'top 75%', end: 'top 25%' });
-
-  const cleanupCommitments = createCommitmentsAnimations(root);
+  surface.to('#141417', { trigger: q('.scene-transition')[0], start: 'top bottom', end: 'top 65%' });
 
   return () => {
     surface.cleanup();
     cleanupEducation();
-    cleanupCommitments();
   };
 }
