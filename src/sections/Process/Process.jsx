@@ -40,7 +40,7 @@ export default function Process() {
         <SectionHeading
           id="process-title"
           label="06 / Comment ça se passe ?"
-          lines={['Simple pour vous.']}
+          lines={['Les étapes.']}
           className="process__heading"
         />
 

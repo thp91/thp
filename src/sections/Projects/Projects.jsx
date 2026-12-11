@@ -25,13 +25,12 @@ export default function Projects() {
       <div className="projects__intro container">
         <SectionHeading
           id="projects-title"
-          label="05 / Projets et contributions"
-          lines={['Du concret.', 'Des travaux à découvrir.']}
+          label="05 / Projets"
+          lines={['Des sites auxquels', 'j’ai participé.']}
           accentIndex={1}
         />
         <p className="projects__note">
-          Projets personnels, missions en freelance et contributions réalisées en agence : chaque fiche précise
-          le contexte et le travail réellement effectué.
+          Chaque fiche présente le site et renvoie vers sa version en ligne.
         </p>
       </div>
 

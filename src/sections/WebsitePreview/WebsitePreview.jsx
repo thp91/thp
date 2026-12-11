@@ -3,8 +3,8 @@ import PhoneMockup from '../../components/PhoneMockup/PhoneMockup';
 import './WebsitePreview.css';
 
 const TITLE_LINES = [
-  { from: 'Visible.', to: 'Adapté.' },
-  { from: 'Mémorable.', to: 'Partout.', accent: true },
+  { from: 'Sur', to: 'Sur' },
+  { from: 'ordinateur.', to: 'mobile.', accent: true },
 ];
 
 /** Un mot découpé en lettres, pour les faire basculer une à une. */
@@ -26,10 +26,10 @@ export default function WebsitePreview({ variant = 'flow' }) {
 
   return (
     <section className={`preview preview--${variant}`} data-scene={isFlow ? 4 : undefined} aria-labelledby="preview-title">
-      <p className="preview__label label">02 / Un vrai site, pas juste une jolie page</p>
-      {/* Le titre lu par les moteurs et lecteurs d'écran reste « Visible. Mémorable. » ;
+      <p className="preview__label label">02 / Le résultat</p>
+      {/* Le titre lu par les moteurs et lecteurs d'écran couvre les deux écrans ;
           les mots de remplacement n'apparaissent qu'avec l'animation (passage au mobile). */}
-      <h2 className="preview__title" id="preview-title" aria-label="Visible. Mémorable.">
+      <h2 className="preview__title" id="preview-title" aria-label="Sur ordinateur et sur mobile.">
         {TITLE_LINES.map(({ from, to, accent }) => (
           <span className="line-mask preview__line" key={from} aria-hidden="true">
             <span className="line-mask__inner">
@@ -40,11 +40,11 @@ export default function WebsitePreview({ variant = 'flow' }) {
         ))}
       </h2>
       <p className="preview__text">
-        Une vitrine claire, rapide et adaptée aux mobiles, conçue pour donner envie de vous contacter.
+        Le même site s’adapte à la taille de l’écran.
       </p>
       <p className="preview__caption label">
-        <span className="preview__caption-item preview__caption-item--desktop">Design / Performance / Clarté</span>
-        <span className="preview__caption-item preview__caption-item--mobile">Sur ordinateur comme sur téléphone</span>
+        <span className="preview__caption-item preview__caption-item--desktop">Version ordinateur</span>
+        <span className="preview__caption-item preview__caption-item--mobile">Version téléphone</span>
       </p>
 
       {isFlow && (

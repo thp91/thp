@@ -36,23 +36,22 @@ export default function About() {
         <SectionHeading
           id="about-title"
           theme="dark"
-          label="04 / Derrière THP, il y a un parcours"
-          lines={['+7 années', 'à créer pour le web.']}
+          label="04 / À propos"
+          lines={['+7 années', 'd’expérience.']}
           accentIndex={0}
         />
 
         <div className="about__intro">
           <p>
-            Je suis Théophile Mazaud, développeur web indépendant, avec une sensibilité forte pour le design.
-            J’aime autant soigner l’apparence d’un site que la façon dont il fonctionne.
+            Je suis Théophile Mazaud, développeur web indépendant, formé au design puis au développement.
           </p>
           <p>
-            J’ai travaillé aux côtés d’équipes spécialisées dans la création de sites et le digital. Aujourd’hui,
-            je vous accompagne directement, de la première idée jusqu’à la mise en ligne.
+            J’ai travaillé avec des équipes spécialisées dans la création de sites. Aujourd’hui, je travaille
+            directement avec vous, de la première idée à la mise en ligne.
           </p>
           <p>
-            Je développe aussi des interfaces d’administration sur mesure : un espace simple, pensé pour vous,
-            pour modifier vos textes, vos photos, vos produits ou vos réalisations sans dépendre de personne.
+            Je développe aussi des interfaces d’administration, pour modifier vous-même vos textes, vos photos
+            et vos produits.
           </p>
         </div>
 

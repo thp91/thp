@@ -9,7 +9,7 @@ import Footer from '../../components/Footer/Footer';
 import { createContactTimeline } from '../../animations/contactAnimations';
 import './Contact.css';
 
-const TITLE_LINES = [['Votre', 'prochain'], ['site', 'commence'], ['ici.']];
+const TITLE_LINES = [['Un', 'projet\u00a0?'], ['On', 'en'], ['parle.']];
 const curveLeft = LOGO_PIECES.find((piece) => piece.id === 'h-left');
 const curveRight = LOGO_PIECES.find((piece) => piece.id === 'h-right');
 
@@ -80,7 +80,7 @@ export default function Contact() {
 
       <div className="contact__inner container">
         <div className="contact__top">
-          <p className="contact__label label">07 / Et si on créait quelque chose ensemble ?</p>
+          <p className="contact__label label">07 / Contact</p>
           <div className="contact__logo">
             <Logo />
           </div>
@@ -91,7 +91,7 @@ export default function Contact() {
             <span className="contact__line" key={line.join('-')}>
               {line.map((word) => (
                 <span className="line-mask contact__word-mask" key={word}>
-                  <span className={`contact__word${word === 'ici.' ? ' contact__word--accent' : ''}`}>{word}</span>
+                  <span className={`contact__word${word === 'parle.' ? ' contact__word--accent' : ''}`}>{word}</span>
                 </span>
               ))}
             </span>
@@ -101,7 +101,7 @@ export default function Contact() {
         <span className="contact__rule" aria-hidden="true" />
 
         <a className="contact__cta" href={`mailto:${CONTACT.email}`} data-cursor="link">
-          <span className="contact__cta-text">Parlons de votre projet</span>
+          <span className="contact__cta-text">Envoyer un e-mail</span>
           <span className="contact__cta-arrow" aria-hidden="true">
             ↗
           </span>
@@ -110,7 +110,7 @@ export default function Contact() {
         <div className="contact__grid">
           <div className="contact__direct">
             <p className="contact__direct-text">
-              Un projet, une question, une simple idée ? Écrivez-moi, je vous réponds personnellement.
+              Un projet ou une question ? Écrivez-moi.
             </p>
             <a className="contact__email" href={`mailto:${CONTACT.email}`} data-cursor="link">
               {CONTACT.email}
